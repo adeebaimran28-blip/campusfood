@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus HD | Luxury Restaurant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101412;
+    color: #f5dfbc;
+    font-family: 'Poppins', sans-serif;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 600;
+    color: white;
+}
+
+.logo span {
+    color: #f5a44d;
+}
+
+.logo-dot {
+    display: inline-block;
+    width: 23px;
+    height: 23px;
+    background: #f5a44d;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 7px;
+}
+
+nav {
+    display: flex;
+    gap: 27px;
+}
+
+nav a {
+    color: #ddd;
+    font-size: 13px;
+    padding: 8px 0;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #f5a44d;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.outline-btn {
+    color: #f5a44d;
+    background: transparent;
+    border: 1px solid #98662f;
+    padding: 12px 20px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.outline-btn:hover {
+    background: #f5a44d;
+    color: #111;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 8% 35px;
+    background-size: cover;
+    background-position: center;
+    background-color: #101010;
+    transition: background-image 0.6s ease;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tag {
+    color: #f5a44d;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+h1 {
+    font-size: clamp(48px, 5.5vw, 86px);
+    line-height: 1.04;
+    color: #f5dfbc;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero-content p {
+    color: #d2cec5;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 440px;
+    margin-bottom: 24px;
+}
+
+.gold-btn {
+    background: linear-gradient(135deg, #ffb65e, #e88832);
+    color: #20140b;
+    padding: 14px 26px;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.gold-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 22px #ed963d55;
+}
+
+/* SLIDER CONTROLS */
+
+.slider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff30;
+}
+
+.arrow {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #b77d3c;
+    border-radius: 50%;
+    background: #14141488;
+    color: #f5a44d;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.arrow:hover {
+    background: #f5a44d;
+    color: black;
+}
+
+.slide-info {
+    flex: 1;
+}
+
+.slide-info h3 {
+    font-size: 22px;
+}
+
+.slide-info p {
+    font-size: 12px;
+    color: #c4b8a5;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: #151b18;
+}
+
+.about-text {
+    flex: 1;
+}
+
+h2 {
+    font-size: clamp(36px, 4.3vw, 65px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #c2c4bb;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.about img {
+    width: 38%;
+    max-width: 440px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 9px solid #242a24;
+    box-shadow: 0 15px 45px #0008;
+    transition: transform 0.5s;
+}
+
+.about img:hover {
+    transform: rotate(5deg) scale(1.03);
+}
+
+/* MENU SECTION */
+
+.menu {
+    background: #080b0a;
+    padding: 80px 6%;
+    text-align: center;
+}
+
+.menu-description {
+    color: #b8b8b1;
+    margin-bottom: 35px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.food-card {
+    background: #151a17;
+    border: 1px solid #34392f;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+    transition: 0.4s;
+}
+
+.food-card:hover {
+    transform: translateY(-10px);
+    border-color: #e99538;
+    box-shadow: 0 10px 25px #0009;
+}
+
+.food-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.food-card:hover img {
+    transform: scale(1.05);
+}
+
+.food-info {
+    padding: 20px;
+    position: relative;
+    background: #151a17;
+}
+
+.food-info h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.food-info p {
+    color: #bdbdb5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.price {
+    display: block;
+    color: #f5a44d;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* STYLE SECTION */
+
+.style-section {
+    padding: 75px 8%;
+    text-align: center;
+    background: #19201b;
+}
+
+.style-section p {
+    color: #c9c9be;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    padding: 80px 20px;
+    background: #101411;
+}
+
+.contact p {
+    color: #c4c4ba;
+    margin-bottom: 20px;
+}
+
+/* RESERVATION POPUP */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    backdrop-filter: blur(7px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    position: relative;
+    width: 440px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #111713;
+    border: 1px solid #735332;
+    border-radius: 14px;
+    padding: 30px;
+    animation: fadeUp 0.3s ease;
+}
+
+.modal-box h2 {
+    font-size: 34px;
+}
+
+.modal-box p {
+    font-size: 13px;
+    color: #bdbdb4;
+    margin-bottom: 15px;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    background: transparent;
+    color: white;
+    font-size: 26px;
+}
+
+.modal-box input,
+.modal-box select {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0;
+    background: #0a0e0b;
+    color: white;
+    border: 1px solid #42483c;
+    border-radius: 5px;
+    font-family: inherit;
+    color-scheme: dark;
+}
+
+.modal-box .gold-btn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 24px;
+    background: #070907;
+    color: #aaa69b;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 18px 5%;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 160px 6% 35px;
+    }
+}
+
+@media(max-width: 600px) {
+    .about {
+        flex-direction: column;
+        padding: 55px 6%;
+    }
+
+    .about img {
+        width: 80%;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 45px;
+    }
+
+    .hero {
+        min-height: 100vh;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .outline-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-dot"></span>
+        Campus<span>HD</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">Prestige</a>
+        <a href="#style">Style</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="outline-btn" onclick="openBooking()">
+        Culinary Access →
+    </button>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">The Art of Gathering</div>
+
+        <h1>
+            Smiles,snacks and good vibes!life is too short to skip delicious meals.😋
+        </h1>
+
+        <p>
+            An elevated table for memorable moments — crafted
+            with bold ingredients, warm service and unforgettable
+            dining experiences.
+        </p>
+
+        <button class="gold-btn" onclick="openBooking()">
+            Discover Our Recipes
+        </button>
+
+    </div>
+
+    <div class="slider">
+
+        <button class="arrow" onclick="previousSlide()">‹</button>
+
+        <div class="slide-info">
+            <h3 id="slideTitle">Gourmet Burger</h3>
+            <p id="slideDescription">
+                Seasonal tasting menu crafted around fresh flavors.
+            </p>
+        </div>
+
+        <button class="arrow" onclick="nextSlide()">›</button>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+    <div class="about-text">
+
+        <div class="tag">A Table Worth Remembering</div>
+
+        <h2>
+            Generosity with Flavor and Celebration.
+        </h2>
+
+        <p>
+            From family gatherings to special celebrations,
+            every dish is prepared with fresh ingredients,
+            rich flavors and a touch of elegance.
+        </p>
+
+        <button class="outline-btn"
+        onclick="document.getElementById('menu').scrollIntoView()">
+            Discover Current Menu
+        </button>
+
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900"
+    alt="Fresh food platter">
+
+</section>
+
+<!-- STYLE SECTION -->
+
+<section class="style-section" id="style">
+
+    <div class="tag">Our Culinary Style</div>
+
+    <h2>Elegance on Every Plate</h2>
+
+    <p>
+        We combine traditional recipes with modern presentation
+        to create a unique dining experience for every guest.
+    </p>
+
+</section>
+
+<!-- MENU SECTION -->
+
+<section class="menu" id="menu">
+
+    <div class="tag">Seasonal Selection</div>
+
+    <h2>Weblotent Menu</h2>
+
+    <p class="menu-description">
+        Small plates, warm lights and ingredients chosen for flavor first.
+    </p>
+
+    <div class="menu-grid">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700"
+            alt="Samosa">
+
+            <div class="food-info">
+                <div class="tag">Starter</div>
+                <h3>Crispy Samosa</h3>
+                <p>Golden pastry with delicious spicy filling.</p>
+                <span class="price">Rs. 450</span>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700"
+            alt="Grilled steak">
+
+            <div class="food-info">
+                <div class="tag">Signature</div>
+                <h3>Grilled Steak</h3>
+                <p>Perfectly grilled with herbs and fresh spices.</p>
+                <span class="price">Rs. 1,850</span>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700"
+            alt="BBQ platter">
+
+            <div class="food-info">
+                <div class="tag">Chef's Favorite</div>
+                <h3>BBQ Platter</h3>
+                <p>Smoky barbecue served with special sauce.</p>
+                <span class="price">Rs. 2,200</span>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700"
+            alt="Fresh salad">
+
+            <div class="food-info">
+                <div class="tag">Fresh Choice</div>
+                <h3>Garden Salad</h3>
+                <p>Fresh vegetables with delicious dressing.</p>
+                <span class="price">Rs. 650</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact" id="contact">
+
+    <div class="tag">Culinary Access</div>
+
+    <h2>Reserve Your Table</h2>
+
+    <p>
+        Join us for an unforgettable dining experience.
+    </p>
+
+    <button class="gold-btn" onclick="openBooking()">
+        Request Reservation
+    </button>
+
+</section>
+
+<!-- BOOKING POPUP -->
+
+<div class="modal" id="bookingModal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeBooking()">×</button>
+
+        <div class="tag">Culinary Access</div>
+
+        <h2>Reserve Your Table</h2>
+
+        <p>
+            Choose a date and our team will prepare an intimate
+            dining experience around the season's best ingredients.
+        </p>
+
+        <form id="bookingForm">
+
+            <input type="text"
+            id="guestName"
+            placeholder="Your Name"
+            required>
+
+            <input type="date"
+            id="bookingDate"
+            required>
+
+            <button type="submit" class="gold-btn">
+                Request Reservation
+            </button>
+
+        </form>
+
+        <p id="successMessage"
+        style="display:none; color:#f5a44d; margin-top:15px;">
+        Reservation request created successfully!
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Campus HD | Luxury Restaurant
+</footer>
+
+<script>
+
+/* FOOD SLIDER */
+
+const slides = [
+
+    {
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1920",
+        title: "Gourmet Burger",
+        description: "Seasonal tasting menu crafted around fresh flavors."
+    },
+
+    {
+        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1920",
+        title: "Grilled Steak",
+        description: "Premium grilled dishes with signature herbs."
+    },
+
+    {
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=1920",
+        title: "BBQ Platter",
+        description: "Rich smoky flavors and special spices."
+    },
+
+    {
+        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1920",
+        title: "Fresh Garden",
+        description: "Fresh ingredients and colorful seasonal flavors."
+    }
+
+];
+
+let currentSlide = 0;
+
+const hero = document.querySelector(".hero");
+
+function showSlide() {
+
+    hero.style.backgroundImage = `
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.94) 0%,
+            rgba(0,0,0,0.75) 35%,
+            rgba(0,0,0,0.25) 75%,
+            rgba(0,0,0,0.15) 100%
+        ),
+        url("${slides[currentSlide].image}")
+    `;
+
+    document.getElementById("slideTitle").textContent =
+        slides[currentSlide].title;
+
+    document.getElementById("slideDescription").textContent =
+        slides[currentSlide].description;
+}
+
+function nextSlide() {
+
+    currentSlide = (currentSlide + 1) % slides.length;
+
+    showSlide();
+}
+
+function previousSlide() {
+
+    currentSlide =
+        (currentSlide - 1 + slides.length) % slides.length;
+
+    showSlide();
+}
+
+showSlide();
+
+setInterval(nextSlide, 5000);
+
+/* BOOKING POPUP */
+
+const modal = document.getElementById("bookingModal");
+
+function openBooking() {
+
+    modal.classList.add("active");
+
+    document.getElementById("successMessage").style.display =
+        "none";
+}
+
+function closeBooking() {
+
+    modal.classList.remove("active");
+}
+
+window.addEventListener("click", function(event) {
+
+    if (event.target === modal) {
+        closeBooking();
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeBooking();
+    }
+
+});
+
+/* DATE VALIDATION */
+
+const today = new Date();
+
+const year = today.getFullYear();
+
+const month = String(today.getMonth() + 1).padStart(2, "0");
+
+const day = String(today.getDate()).padStart(2, "0");
+
+document.getElementById("bookingDate").min =
+    `${year}-${month}-${day}`;
+
+/* RESERVATION FORM */
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("guestName").value;
+
+    const date =
+        document.getElementById("bookingDate").value;
+
+    const reservation = {
+        name: name,
+        date: date
+    };
+
+    localStorage.setItem(
+        "reservation",
+        JSON.stringify(reservation)
+    );
+
+    document.getElementById("successMessage").textContent =
+        "Thank you, " + name +
+        "! Your reservation request has been saved locally.";
+
+    document.getElementById("successMessage").style.display =
+        "block";
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
